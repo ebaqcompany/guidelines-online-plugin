@@ -23,7 +23,7 @@ Every published guide also has its own read-only connection at `https://guidelin
 
 ## What the tools can do
 
-There are 23 tools: 8 read or preview, 12 create or change guides, and 3 delete. Previews don't save or publish anything. Writes and deletes take effect on the live guide.
+There are 25 tools: 8 read or preview, 14 create or change guides, and 3 delete. Previews don't save or publish anything. Writes and deletes take effect on the live guide.
 
 ### Read or preview (8): these change nothing
 
@@ -49,6 +49,8 @@ There are 23 tools: 8 read or preview, 12 create or change guides, and 3 delete.
 - `create_logo_colorway`: makes a color version of the logo, such as white or black, or the logo on a brand color.
 - `update_logo_display`: changes how logos are shown: names, order, backgrounds, size, spacing, and which versions appear.
 - `upload_application_image`: appends an approved still PNG, JPEG or WebP mockup to Applications.
+- `update_application_link`: adds or updates the public source link on an application card.
+- `upload_audience_portrait`: attaches a supplied or generated public headshot to one existing audience card.
 - `upload_licensed_webfont`: adds a WOFF2 face to an existing typography role after the user confirms public embedding and download rights.
 
 ### Deletes (3): these remove things from the live guide

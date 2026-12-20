@@ -46,6 +46,14 @@ For an authorized import of source logos from Figma, use the companion [Figma to
 - Before any delete (`delete_logo`, `delete_logo_colorway`, `delete_brand_guide`), say exactly what will be removed and get a clear yes. A deleted guide cannot be brought back.
 - After a change, give the person the guide link so they can see it live.
 
+## 7. Audience portraits
+
+1. Read the exact guide with `get_brand_assets` and identify the audience card by stable ID or exact unique name.
+2. Use a supplied portrait only if the user authorizes public use. If none is supplied, ask whether they have a suitable headshot or want a fictional sample. If they already requested a sample and an image-generation tool is available, generate one square, centered headshot per selected persona. Use distinct fictional people and do not present them as real customers.
+3. Call `upload_audience_portrait` with the actual PNG, JPEG, or WebP bytes as standard Base64, the real extension, and `confirmPublicPhoto: true` only after the user has agreed to use the image on their public guide. The limit is 2.5 MB and 2048 pixels per side. If an existing portrait is present, ask before replacing it.
+4. If the client cannot generate or pass image bytes, ask for an attachment, use an approved hosted HTTPS image through the existing strategy photo field without losing other audience cards, or leave the initials in place. Never use an Application or logo upload as a substitute for a persona photo.
+5. Verify the match with `get_brand_assets` and send the guide’s Brand Strategy link.
+
 ## Quick reference
 
 | Need | Tool |
