@@ -54,6 +54,12 @@ For an authorized import of source logos from Figma, use the companion [Figma to
 4. If the client cannot generate or pass image bytes, ask for an attachment, use an approved hosted HTTPS image through the existing strategy photo field without losing other audience cards, or leave the initials in place. Never use an Application or logo upload as a substitute for a persona photo.
 5. Verify the match with `get_brand_assets` and send the guide’s Brand Strategy link.
 
+## 8. Brand strategy presentation
+
+- Use `update_brand_strategy` for requested changes to text, section order and presentation. Use `get_brand_assets` first. To reorder or hide a section without losing unfinished sections, start from `brandStrategy.enabledBlocks`, not the published-only `order`. Omit settings that should stay unchanged.
+- Use `emphasizedStatements` for the statements that should be large, and `statementItalic` for italics. Use `valueColumns`, `messagingColumns`, or `sloganColumns` for one to four cards per wide row; narrower layouts adapt automatically.
+- For a text-only copy of the strategy, return `brandStrategyText` from `get_brand_assets` rather than reconstructing it. It already uses the guide’s page order and describes the personality sliders in one sentence.
+
 ## Quick reference
 
 | Need | Tool |

@@ -42,7 +42,7 @@ There are 25 tools: 8 read or preview, 14 create or change guides, and 3 delete.
 - `create_brand_guide`: creates a new guide and publishes it at a new public link.
 - `update_brand_colors`: replaces a guide's color palette. Colors left out are removed.
 - `update_typography`: sets a guide's typefaces. Typefaces left out are removed.
-- `update_brand_strategy`: sets purpose, vision, mission, tagline, slogans, values, personality and tone of voice.
+- `update_brand_strategy`: edits strategy, including positioning, audiences, value proposition, messaging, archetypes, personality and tone of voice. Set block order, statement emphasis and italics, and columns for values, messaging and slogans. Read `get_brand_assets` first; it includes the enabled blocks and the same plain-text strategy as the guide’s Copy button.
 - `rename_brand_guide`: changes a guide's company name. The link stays the same.
 - `change_guide_link`: moves a guide to a new link. The old link stops working.
 - `upload_logo`: uploads a vector logo file (SVG, or EPS, AI or PDF converted to SVG), or replaces the one already there. Pixel images such as PNG and JPEG are refused.
