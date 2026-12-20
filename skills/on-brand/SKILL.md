@@ -1,0 +1,56 @@
+---
+name: on-brand
+description: Use when making anything for a brand that has a guidelines.online guide, such as copy, social posts, slides, web pages, components, CSS or images, or when editing the guide itself. Reads the guide first, uses its exact colors, fonts, logos and tone of voice, and checks the result before handing it over.
+---
+
+# On brand with guidelines.online
+
+A guidelines.online guide is the brand's source of truth: logos, colors, typography, brand strategy and applications. Follow it exactly. Never work from memory or from what a brand usually looks like.
+
+## 1. Find the guide
+
+- With the account connection (`https://guidelines.online/mcp`), call `list_brand_guides` and pick the guide the person means. If more than one fits, ask which.
+- With a public guide only, use its own read-only server at `https://guidelines.online/<link>/mcp`, or read its markdown at `https://guidelines.online/<link>.md`.
+- If there is no guide yet, say so and offer to create one with `create_brand_guide`.
+
+## 2. Read it before making anything
+
+Call `get_brand_guidelines` once at the start of the task. It returns the whole guide as DESIGN.md. Use `get_brand_assets` when you need the same data as structured fields or file links. Read it again if the person says the guide changed.
+
+## 3. Apply it
+
+- **Colors:** use the HEX values from the palette exactly. Do not invent tints, shades or new accents unless the guide allows them. Keep text readable against its background.
+- **Typography:** use the exact family names and weights from the guide. If a font is not available where you are working, name the closest fallback and say that you used it.
+- **Logos:** call `get_logo` with the background color to get the approved version and its download link. Never redraw, retype, recolor, stretch, rotate, crop or add effects to a logo. Respect the clear space and sizes the guide shows.
+- **Voice:** follow the tone of voice, personality and values. Use the tagline and slogans word for word. New taglines or slogans are drafts: label them as drafts.
+- **Applications:** when the guide shows examples of the same kind of work, match them.
+
+## 4. Check before handing it over
+
+- Run `check_colors` on every color you used. Replace anything that is off palette.
+- Read the result against the guide's do's and don'ts.
+- End with one line that lists any rule you could not follow and why. If everything follows the guide, say so in one line.
+
+## 5. When a request breaks the guide
+
+Say which rule it breaks and offer the on-brand version first. If the person still wants it, do it and mark it as off brand. Never change the guide itself to make a request fit.
+
+## 6. Editing the guide
+
+Changes made with the write tools are published to the live guide right away.
+
+- `update_brand_colors` and `update_typography` replace the whole list: anything left out is removed. Read the current values first and keep what should stay.
+- Call `get_logo_section` before changing logos, so you see every lockup and colorway first.
+- Before any delete (`delete_logo`, `delete_logo_colorway`, `delete_brand_guide`), say exactly what will be removed and get a clear yes. A deleted guide cannot be brought back.
+- After a change, give the person the guide link so they can see it live.
+
+## Quick reference
+
+| Need | Tool |
+| --- | --- |
+| Which guides exist | `list_brand_guides` |
+| The whole guide | `get_brand_guidelines` |
+| Files and data | `get_brand_assets` |
+| The right logo for a background | `get_logo` |
+| Are these colors on brand | `check_colors` |
+| Logo lockups and colorways | `get_logo_section` |

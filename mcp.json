@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "guidelines-online": {
+      "type": "streamable-http",
+      "url": "https://guidelines.online/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://guidelines.online/oauth/authorize",
+            "tokenUrl": "https://guidelines.online/oauth/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://guidelines.online/oauth/register"
+            },
+            "baseScopes": ["guides:read", "guides:write", "openid", "email"]
+          }
+        }
+      }
+    }
+  }
+}

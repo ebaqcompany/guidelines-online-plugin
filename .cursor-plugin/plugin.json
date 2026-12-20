@@ -1,0 +1,21 @@
+{
+  "name": "guidelines-online",
+  "version": "1.1.0",
+  "description": "Your brand guidelines in Cursor: read logos, colors, typography and brand strategy from guidelines.online and keep code on brand.",
+  "author": {
+    "name": "Ebaq Design LLC",
+    "email": "ebaqcompany@gmail.com",
+    "url": "https://www.guidelines.online"
+  },
+  "homepage": "https://www.guidelines.online/mcp/docs",
+  "repository": "https://github.com/ebaqcompany/guidelines-online-plugin",
+  "license": "MIT",
+  "keywords": [
+    "brand guidelines",
+    "design tokens",
+    "logos",
+    "colors",
+    "typography",
+    "design"
+  ]
+}

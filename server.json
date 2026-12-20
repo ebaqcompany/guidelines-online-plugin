@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "online.guidelines/guidelines-online",
+  "title": "guidelines.online",
+  "description": "Brand guidelines for AI: read logos, colors, typography and brand strategy, check colors, and create or edit guides.",
+  "version": "1.1.0",
+  "websiteUrl": "https://www.guidelines.online/mcp/docs",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://guidelines.online/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://guidelines.online/{guide}/mcp",
+      "variables": {
+        "guide": {
+          "description": "The guide's link name, as in guidelines.online/acme. Read-only, no sign-in.",
+          "isRequired": true
+        }
+      }
+    }
+  ]
+}

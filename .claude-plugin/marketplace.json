@@ -1,0 +1,20 @@
+{
+  "name": "guidelines-online",
+  "owner": {
+    "name": "Ebaq Design LLC",
+    "email": "ebaqcompany@gmail.com"
+  },
+  "metadata": {
+    "description": "guidelines.online plugins: your brand guidelines in your AI tools."
+  },
+  "plugins": [
+    {
+      "name": "guidelines-online",
+      "source": "./",
+      "description": "Read your brand guidelines, keep work on brand, and create or edit guides on guidelines.online.",
+      "version": "1.1.0",
+      "category": "design",
+      "homepage": "https://www.guidelines.online/mcp/docs"
+    }
+  ]
+}

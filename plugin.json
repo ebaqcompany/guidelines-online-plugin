@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "guidelines-online",
+  "version": "1.1.0",
+  "description": "Your brand guidelines in your AI tools: read logos, colors, typography and brand strategy from guidelines.online, keep work on brand, and create or edit guides.",
+  "author": {
+    "name": "Ebaq Design LLC",
+    "email": "ebaqcompany@gmail.com",
+    "url": "https://www.guidelines.online"
+  },
+  "homepage": "https://www.guidelines.online/mcp/docs",
+  "repository": "https://github.com/ebaqcompany/guidelines-online-plugin",
+  "license": "MIT",
+  "keywords": [
+    "brand guidelines",
+    "brand identity",
+    "logos",
+    "colors",
+    "typography",
+    "design"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "guidelines.online",
+        "shortDescription": "Your brand guidelines: logos, colors, typography and strategy",
+        "longDescription": "guidelines.online is where a brand's guidelines live, published as a shareable web page. Read a whole guide, pick the approved logo for any background, check colors against the palette and write in the brand's tone of voice. You can also create guides and update colors, typography, brand strategy and logos. Every change is published to the live guide right away.",
+        "developerName": "Ebaq Design LLC",
+        "category": "Design",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.guidelines.online",
+        "privacyPolicyURL": "https://www.guidelines.online/privacy",
+        "termsOfServiceURL": "https://www.guidelines.online/terms",
+        "defaultPrompt": [
+          "Read my brand guide and write a launch post in our tone of voice.",
+          "Which logo should go on a dark navy background? Give me the file.",
+          "Check these colors against my brand palette: #1E40AF, #F59E0B."
+        ],
+        "brandColor": "#00AFEC",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
