@@ -14,7 +14,7 @@ Every published guide also has its own read-only connection at `https://guidelin
 
 ## Install
 
-- **Claude Code:** `/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin`
+- **Claude Code:** `/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin`. If you already installed it, refresh the marketplace and update the plugin to pick up the Figma import skill.
 - **Gemini CLI:** `gemini extensions install https://github.com/ebaqcompany/guidelines-online-plugin`
 - **ChatGPT and Codex:** add guidelines.online from the plugin directory.
 - **Cursor:** add guidelines.online from the Cursor Marketplace.
