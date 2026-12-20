@@ -8,7 +8,7 @@ This plugin connects your AI tools to your guides, so the work they make follows
 
 - **The guidelines.online connection** at `https://guidelines.online/mcp`. You sign in with Google, and you can allow reading only.
 - **The on-brand skill.** It reads the guide before starting, uses the exact colors, fonts, logos and tone of voice, checks colors before handing work over, and asks before anything is deleted.
-- **The [Figma to Guidelines skill](skills/figma-to-guidelines/SKILL.md).** It exports approved Figma logo layers as real SVG, checks the files, and imports them into a guide without a ZIP. PNG and JPEG exports are only for application mockups.
+- **The [Figma to Guidelines skill](skills/figma-to-guidelines/SKILL.md).** It prepares approved Figma logos on an export-only copy, verifies flat SVG outlines and consistent sizing, and imports them without a ZIP. PNG and JPEG are for applications only. The skill checks typography and webfont licensing separately.
 
 Every published guide also has its own read-only connection at `https://guidelines.online/<link>/mcp`, with no sign-in, and a markdown copy at `https://guidelines.online/<link>.md`.
 
