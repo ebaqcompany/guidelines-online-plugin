@@ -39,6 +39,8 @@ Say which rule it breaks and offer the on-brand version first. If the person sti
 
 Changes made with the write tools are published to the live guide right away.
 
+For an authorized import of source logos from Figma, use the companion [Figma to Guidelines skill](../figma-to-guidelines/SKILL.md) to export and verify the actual logo layer as SVG. This is different from altering an approved logo while making other work.
+
 - `update_brand_colors` and `update_typography` replace the whole list: anything left out is removed. Read the current values first and keep what should stay.
 - Call `get_logo_section` before changing logos, so you see every lockup and colorway first.
 - Before any delete (`delete_logo`, `delete_logo_colorway`, `delete_brand_guide`), say exactly what will be removed and get a clear yes. A deleted guide cannot be brought back.
