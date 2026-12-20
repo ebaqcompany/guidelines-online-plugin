@@ -11,7 +11,7 @@ A guidelines.online guide is the brand's source of truth: logos, colors, typogra
 
 - With the account connection (`https://guidelines.online/mcp`), call `list_brand_guides` and pick the guide the person means. If more than one fits, ask which.
 - With a public guide only, use its own read-only server at `https://guidelines.online/<link>/mcp`, or read its markdown at `https://guidelines.online/<link>.md`.
-- If there is no guide yet, say so and offer to create one with `create_brand_guide`.
+- If there is no guide yet, say so. If the user wants to import approved logo artwork and a palette, use [Brand Guide Import](../brand-guide-import/SKILL.md) to preview first and publish only after approval.
 
 ## 2. Read it before making anything
 
