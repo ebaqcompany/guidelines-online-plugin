@@ -33,7 +33,7 @@ Call `get_brand_guidelines` once at the start of the task. It returns the whole 
 - The signature shows an icon for each social profile saved in the guide. If the user wants social icons and there are none, ask for the links and add them with `update_brand_app` (`company.links`). An empty text removes one.
 - The person icon in signatures and badges is only a placeholder. When someone sets up their own, remind them and ask: "This is just a placeholder. Let's use your photo. Where can I take it from?" Suggest their LinkedIn or Facebook profile, a link or a file. Never pick a photo without asking.
 - Finish the job with the tools you have, such as setting the signature in Gmail, uploading profile pictures, or attaching the print PDF to an email to a printer. Show an email before you send it.
-- The owner can change an app with `update_brand_app`, for example another style, color or paper size, or show and hide it on the guide.
+- The owner can change an app with `update_brand_app`, for example another style or paper size, or show and hide it on the guide. `background` and `graphic` set the colors of the surface and of the logo and text on it. They take the guide's own colors, by name or HEX, or `automatic`, which picks a pair that is easy to read.
 
 ## 5. Check before handing it over
 
