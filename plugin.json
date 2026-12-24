@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "guidelines-online",
-  "version": "1.1.0",
-  "description": "Your brand guidelines in your AI tools: read logos, colors, typography and brand strategy from guidelines.online, keep work on brand, and create or edit guides.",
+  "version": "1.2.0",
+  "description": "Read your brand guidelines in your AI tools, and create, edit and publish them on guidelines.online: logos, colors, typography, brand strategy, your own sections and ready-made brand files.",
   "author": {
     "name": "Ebaq Design LLC",
     "email": "ebaqcompany@gmail.com",
@@ -17,14 +17,16 @@
     "logos",
     "colors",
     "typography",
-    "design"
+    "design",
+    "email signature",
+    "business cards"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "guidelines.online",
         "shortDescription": "Your brand guidelines: logos, colors, typography and strategy",
-        "longDescription": "guidelines.online is where a brand's guidelines live, published as a shareable web page. Read a whole guide, pick the approved logo for any background, check colors against the palette and write in the brand's tone of voice. You can also create guides and update colors, typography, brand strategy and logos. Every change is published to the live guide right away.",
+        "longDescription": "guidelines.online is where a brand's guidelines live, published as a shareable web page. Read a whole guide, pick the approved logo for any background, check colors against the palette and write in the brand's tone of voice. Get ready-made brand files from a guide: email signatures, social images, favicons, app icons, business cards, name badges and letterheads. You can also start a guide from an existing website, update colors, typography, brand strategy, logos and your own sections such as photography or icons, keep changes in a draft until you publish them, make a guide private and see how often it is visited. Changes are published to the live guide right away unless you ask for a draft.",
         "developerName": "Ebaq Design LLC",
         "category": "Design",
         "capabilities": [
@@ -36,8 +38,8 @@
         "termsOfServiceURL": "https://www.guidelines.online/terms",
         "defaultPrompt": [
           "Read my brand guide and write a launch post in our tone of voice.",
-          "Which logo should go on a dark navy background? Give me the file.",
-          "Check these colors against my brand palette: #1E40AF, #F59E0B."
+          "Make my email signature from our brand guide.",
+          "Start a brand guide from our website, then show me what you found."
         ],
         "brandColor": "#00AFEC",
         "composerIcon": "./assets/icon.png",
