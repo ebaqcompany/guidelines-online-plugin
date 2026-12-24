@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "online.guidelines/guidelines-online",
   "title": "guidelines.online",
-  "description": "Brand guidelines for AI: logos, colors, typography and strategy, plus color checks and guide edits.",
-  "version": "1.1.0",
+  "description": "Brand guidelines for AI: read and edit logos, colors, type, strategy and brand files.",
+  "version": "1.2.0",
   "websiteUrl": "https://www.guidelines.online/mcp/docs",
   "remotes": [
     {

@@ -2,7 +2,7 @@
 
 guidelines.online is where a brand's guidelines live: logos, colors, typography, brand strategy and applications, published as a shareable web page.
 
-This plugin connects your AI tools to your guides, so the work they make follows the brand's own rules instead of guesses. It reads your guides, picks the right logo for a background and checks colors against your palette. It can also create, edit, rename, move and delete your guides, and upload, recolor and delete logos. Preview a new guide in chat before publishing. The write tools publish changes to the live guide immediately.
+This plugin connects your AI tools to your guides, so the work they make follows the brand's own rules instead of guesses. It reads your guides, picks the right logo for a background and checks colors against your palette. It also makes ready-to-use files from a guide: email signatures, social images, icons, business cards, name badges and letterheads. It can create, edit, rename, move and delete your guides, and upload, recolor and delete logos. It can also add your own sections, prepare changes as a draft, make a guide private and show how often it is visited. Changes are published to the live guide page right away unless you ask for a draft.
 
 ## What's inside
 
@@ -15,7 +15,7 @@ Every published guide also has its own read-only connection at `https://guidelin
 
 ## Install
 
-- **Claude Code:** `/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin`. If you already installed it, refresh the marketplace and update the plugin to pick up the latest import skills.
+- **Claude Code:** `/plugin install guidelines-online --marketplace ebaqcompany/guidelines-online-plugin`. If you already installed it, refresh the marketplace and update the plugin to pick up the latest skills.
 - **Gemini CLI:** `gemini extensions install https://github.com/ebaqcompany/guidelines-online-plugin`
 - **ChatGPT and Codex:** add guidelines.online from the plugin directory.
 - **Cursor:** add guidelines.online from the Cursor Marketplace.
@@ -23,9 +23,9 @@ Every published guide also has its own read-only connection at `https://guidelin
 
 ## What the tools can do
 
-There are 25 tools: 8 read or preview, 14 create or change guides, and 3 delete. Previews don't save or publish anything. Writes and deletes take effect on the live guide.
+There are 43 tools: 15 only read, 25 change your guides and 3 delete. Changes go live immediately, unless you ask for a draft; preflight makes no changes.
 
-### Read or preview (8): these change nothing
+### Read only (15): these change nothing
 
 - `list_brand_guides`: lists the brand guides in your account.
 - `get_brand_guidelines`: reads a whole guide as DESIGN.md: logos, colors, typography, brand strategy and applications.
@@ -33,25 +33,48 @@ There are 25 tools: 8 read or preview, 14 create or change guides, and 3 delete.
 - `get_logo`: picks the approved logo version for a background color, with a download link.
 - `get_logo_section`: shows a guide's logo section: each logo, its color versions and how they are shown, with suggestions for what is missing.
 - `check_colors`: checks colors against the brand palette.
+- `read_website`: finds the logos, colors and fonts of an existing website, for you to review. Saves nothing.
+- `check_website`: compares a website with a guide and lists the colors, fonts and logo versions to change, with what is needed to fix them. The website itself does not change.
 - `check_guide_link`: checks whether a link is free for a new guide.
-- `preview_guide_import`: validates SVG geometry, palette and colorways without saving anything, returning a swatch image and structured review when available.
+- `list_guide_versions`: lists the earlier versions of a guide: when each was published, by which app, and which sections changed.
+- `list_brand_apps`: lists the ready-made apps of a guide (email signature, social profiles, favicon, app icon, business cards, name badge, letterhead with envelope), how each is set up and which files it has.
+- `preview_brand_app`: shows a picture of one app, also with someone's own details.
+- `get_custom_sections`: lists the sections the owner added to a guide, such as photography, icons or rules, with everything in them.
+- `get_guide_statistics`: shows how often a published guide was opened: views, visitors, reads by AI apps, sources, countries and devices. Only the guide's owner can see this.
+- `preview_guide_import`: checks transparent, flattened SVGs for live type, masks, embedded images and inconsistent logo sizing. Reviews artwork colors separately from the preview backgrounds, with an optional in-chat swatch image and no uploads or publishing.
 
-### Changes your guide (12): these write, and the new version replaces the old one
+### Changes your guide (25): these write to your live guide or make new files
 
-- `publish_guide_import`: creates a public guide from a reviewed import after explicit approval. Refuses to replace an existing guide.
-- `create_brand_guide`: creates a new guide and publishes it at a new public link.
+- `publish_guide_import`: publishes a new guide from an explicitly approved import plan. Rechecks the plan and refuses to replace an existing link.
+- `upload_application_image`: appends a PNG, JPEG or WebP mockup to the guide's Mockups section, with an optional owner-approved public source link.
+- `update_application_link`: sets or removes a source link on an existing mockup.
+- `upload_audience_portrait`: adds an approved still headshot to one audience card without changing the rest of its profile.
+- `upload_licensed_webfont`: uploads a WOFF2 file to a named typography role and weight, when public web embedding is confirmed. Google Fonts in the picker use `update_typography` instead.
+- `get_brand_app_files`: makes the files of one app and returns download links: signature HTML with social icons, PNG or ZIP images (all networks or one), icons and print-ready PDFs in US and international sizes. Takes a person's details and photo for their own signature, card or badge. The guide itself does not change; a photo is kept at a public address that is hard to guess, because emails load it from there.
+- `update_brand_app`: shows or hides an app on the guide, and changes its style, color, paper size, printed details and the company's details, including the social icons in the email signature.
+- `create_brand_guide`: creates a new guide and publishes it at a new link, or keeps it as a draft.
+- `create_guide_from_website`: creates a guide with the logos, colors and fonts of an existing website, after you reviewed them.
+- `update_guide_website`: sets the brand's own website address, which is printed on business cards and letterheads.
 - `update_brand_colors`: replaces a guide's color palette. Colors left out are removed.
 - `update_typography`: sets a guide's typefaces. Typefaces left out are removed.
-- `update_brand_strategy`: edits strategy, including positioning, audiences, value proposition, messaging, archetypes, personality and tone of voice. Set block order, statement emphasis and italics, and columns for values, messaging and slogans. Read `get_brand_assets` first; it includes the enabled blocks and the same plain-text strategy as the guide’s Copy button.
+- `update_brand_strategy`: sets purpose, vision, mission, tagline, slogans, values, personality and tone of voice.
 - `rename_brand_guide`: changes a guide's company name. The link stays the same.
 - `change_guide_link`: moves a guide to a new link. The old link stops working.
-- `upload_logo`: uploads a vector logo file (SVG, or EPS, AI or PDF converted to SVG), or replaces the one already there. Pixel images such as PNG and JPEG are refused.
+- `restore_guide_version`: publishes an earlier version of a guide again. The version it replaces is kept, so this can be undone.
+- `upload_logo`: uploads a vector logo file (SVG, or EPS, AI or PDF converted to SVG), or replaces the one already there. PNG, JPEG, and SVGs with embedded or linked images are refused. From Figma, export the logo or lockup vector layer itself as SVG; use PNG or JPEG only for application mockups in the editor.
 - `create_logo_colorway`: makes a color version of the logo, such as white or black, or the logo on a brand color.
-- `update_logo_display`: changes how logos are shown: names, order, backgrounds, size, spacing, and which versions appear.
-- `upload_application_image`: appends an approved still PNG, JPEG or WebP mockup to Applications.
-- `update_application_link`: adds or updates the public source link on an application card.
-- `upload_audience_portrait`: attaches a supplied or generated public headshot to one existing audience card.
-- `upload_licensed_webfont`: adds a WOFF2 face to an existing typography role after the user confirms public embedding and download rights.
+- `update_logo_display`: changes logo names, order, backgrounds, size, spacing and visibility. To make the logo package publicly downloadable, use `showDownloadPackage: true` after the owner asks. An existing uploaded ZIP takes precedence; otherwise the guide builds a ZIP from visible vector logos.
+
+- `update_custom_section`: adds a section to a guide, such as photography, icons, illustration, motion or your own rules, or changes one.
+- `upload_section_media`: adds a picture (PNG, JPEG, WebP or SVG) to a section, or replaces one.
+- `remove_custom_section`: takes a section off the page. Its content is kept and it can come back.
+- `set_guide_access`: makes a guide public or private, and sets or removes the password of a private guide. A password can be set but not read back.
+- `publish_guide_draft`: puts the unpublished draft of a guide live.
+- `discard_guide_draft`: throws away the unpublished changes of a live guide. The live guide does not change.
+
+### Drafts
+
+Add `draft: true` to an editing tool to save the change to the guide's unpublished draft. The live guide stays as it is until `publish_guide_draft`. The reading tools take `draft: true` too. `create_brand_guide` can start a guide as a draft, or make it private from its first moment.
 
 ### Deletes (3): these remove things from the live guide
 
@@ -59,7 +82,7 @@ There are 25 tools: 8 read or preview, 14 create or change guides, and 3 delete.
 - `delete_logo_colorway`: deletes a color version from every logo in a guide.
 - `delete_brand_guide`: deletes a guide and its public page. This cannot be undone.
 
-The tools only work on guides in your own guidelines.online account. They do not send emails or messages, make payments or change who can access your account or your guides.
+The tools only work on guides in your own guidelines.online account. They do not send emails or messages, make payments or change who can access your account. Only `set_guide_access`, `create_brand_guide` and `publish_guide_draft` affect who can see a guide.
 
 ## Sign in
 

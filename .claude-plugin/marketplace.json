@@ -11,8 +11,8 @@
     {
       "name": "guidelines-online",
       "source": "./",
-      "description": "Read your brand guidelines, keep work on brand, and create or edit guides on guidelines.online.",
-      "version": "1.1.6",
+      "description": "Read your brand guidelines, keep work on brand, and create, edit and publish guides on guidelines.online.",
+      "version": "1.2.0",
       "category": "design",
       "homepage": "https://www.guidelines.online/mcp/docs"
     }
