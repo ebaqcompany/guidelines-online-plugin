@@ -47,7 +47,7 @@ There are 43 tools: 15 only read, 25 change your guides and 3 delete. Changes go
 
 - `publish_guide_import`: publishes a new guide from an explicitly approved import plan. Rechecks the plan and refuses to replace an existing link.
 - `upload_application_image`: appends a PNG, JPEG or WebP mockup to the guide's Mockups section, with an optional owner-approved public source link.
-- `update_application_link`: sets or removes a source link on an existing mockup.
+- `update_application_link`: sets or removes a source link on an existing mockup. The image opens the link.
 - `upload_audience_portrait`: adds an approved still headshot to one audience card without changing the rest of its profile.
 - `upload_licensed_webfont`: uploads a WOFF2 file to a named typography role and weight, when public web embedding is confirmed. Google Fonts in the picker use `update_typography` instead.
 - `get_brand_app_files`: makes the files of one app and returns download links: signature HTML with social icons, PNG or ZIP images (all networks or one), icons and print-ready PDFs in US and international sizes. Takes a person's details and photo for their own signature, card or badge. The guide itself does not change; a photo is kept at a public address that is hard to guess, because emails load it from there.
