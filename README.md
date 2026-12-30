@@ -27,7 +27,7 @@ The standard account connector currently exposes 43 tools: 15 read-only, 25 that
 
 ### Interactive editor (limited preview)
 
-The embedded visual editor has been tested in an isolated ChatGPT connection with fictional data; it is not enabled for the standard public connector. Availability depends on the AI host and connector configuration. Do not assume the same visual UI is available in every client, including Claude or CLI clients.
+The embedded visual editor has been tested in isolated ChatGPT and Claude connections with fictional data; it is not enabled for the standard public connector. Availability depends on the AI host and connector configuration. The host may display the editor differently; compatibility with other clients, including CLI clients, is not implied.
 
 When your connection offers `open_brand_editor`, use it to open your selected guide. The settings panel starts collapsed and the guide picker stays above the canvas. For supported content changes, ask your AI to edit the selected draft; saved changes should appear in the same open editor without reopening or refreshing. Manual changes have explicit Save draft and Discard controls; Publish is deliberate. The full web editor remains available for advanced media uploads, applications, account/access controls and other unsupported settings.
 
