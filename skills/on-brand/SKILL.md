@@ -33,7 +33,7 @@ Call `get_brand_guidelines` once at the start of the task. It returns the whole 
 - The signature shows an icon for each social profile saved in the guide. If the user wants social icons and there are none, ask for the links and add them with `update_brand_app` (`company.links`). An empty text removes one.
 - The person icon in signatures and badges is only a placeholder. When someone sets up their own, remind them and ask: "This is just a placeholder. Let's use your photo. Where can I take it from?" Suggest their LinkedIn or Facebook profile, a link or a file. Never pick a photo without asking.
 - Finish the job with the tools you have, such as setting the signature in Gmail, uploading profile pictures, or attaching the print PDF to an email to a printer. Show an email before you send it.
-- The owner can change an app with `update_brand_app`, for example another style or paper size, or show and hide it on the guide. `background` and `graphic` set the colors of the surface and of the logo and text on it. They take the guide's own colors, by name or HEX, or `automatic`, which picks a pair that is easy to read.
+- The owner can change an app with `update_brand_app`, for example another style or paper size, or show and hide it on the guide. Use `list_brand_apps` for approved logo colorway IDs, then `update_brand_app` with `colorway` or `automatic`. The artwork and asset background are locked together; `stage` is a color of the guide for the area behind the mockup only. The email signature stays white. `fields` makes a detail required (an example shows until it is filled in), optional (shows only when filled in) or hidden.
 
 ## 5. Check before handing it over
 
@@ -48,7 +48,9 @@ Say which rule it breaks and offer the on-brand version first. If the person sti
 
 ## 7. Editing the guide
 
-Changes made with the write tools are published to the live guide right away, unless you add `draft: true`.
+Outside the interactive editor, write tools publish changes to the live guide right away unless a supported tool receives `draft: true`.
+
+**When the interactive editor is available and the user wants to work visually:** open the intended guide with `open_brand_editor` at the beginning, if not already open. Use the selected guide reference throughout. For supported content edits, set `draft: true` on reads and writes, apply the requested edit to the draft immediately, then ask for feedback; do not ask a second time whether to insert the requested change. Preserve existing content not targeted by the request. The editor syncs saved changes to the same guide, so do not reopen it after each edit. If an API call fails, say what failed rather than claiming it was saved. Do not call app-only sync/save/publish tools. Never implicitly publish; the owner can use Publish after reviewing the draft. For settings or media not supported in the draft workflow, use the full editor or ask for explicit authorization before a live-only action. Do not assume the editor tool is available across AI hosts. If it is not listed, continue with the ordinary account tools and the full web editor.
 
 For an authorized import of source logos from Figma, use the companion [Figma to Guidelines skill](../figma-to-guidelines/SKILL.md) to export and verify the actual logo layer as SVG. This is different from altering an approved logo while making other work.
 
@@ -57,10 +59,10 @@ For an authorized import of source logos from Figma, use the companion [Figma to
 - If the owner asks to make a published guide’s logo ZIP downloadable, call `update_logo_display` with `showDownloadPackage: true`. It uses an uploaded ZIP if there is one; otherwise it packages the guide’s visible vector logos. Confirm the guide’s Logos section shows the download. To hide it without removing any files, pass `false`. Do not enable a public download unless the owner requests it.
 - Before any delete (`delete_logo`, `delete_logo_colorway`, `delete_brand_guide`), say exactly what will be removed and get a clear yes. A deleted guide cannot be brought back.
 - Every change keeps the version before it. To undo one, call `list_guide_versions`, tell the person which version you will bring back, and call `restore_guide_version`. A restore replaces the whole guide, so later changes in other sections go back too.
-- **Drafts:** when the person wants to look at changes first, send `draft: true` with every editing and reading tool. Nothing is live until `publish_guide_draft`: ask before you call it. `discard_guide_draft` throws the draft away. `list_brand_guides` shows which guides have a draft. If the live guide changed after the draft was started, publishing is refused: tell the person, and use `replaceNewerChanges` only when they agree that those changes are replaced.
+- **Drafts:** when the person wants to look at changes first, send `draft: true` with every supported editing and reading tool. Nothing is live until `publish_guide_draft`: ask before you call it. `discard_guide_draft` throws the draft away. `list_brand_guides` shows which guides have a draft. If the live guide changed after the draft was started, publishing is refused: tell the person, and use `replaceNewerChanges` only when they agree that those changes are replaced.
 - **Who can see it:** `set_guide_access` makes a guide public or private, with a password if the person wants one. Only change this when they ask. Ask them to choose the password, and to keep it, because it cannot be read back. Do not put the contents of a private guide in public places.
 - **Own sections:** photography, icons, illustration, motion, partnerships and other rules go in sections. Read them with `get_custom_sections`, change them with `update_custom_section`, and add pictures with `upload_section_media`. Items left out of a block's list are deleted, so send the ones that should stay. `remove_custom_section` keeps the content, so the section can come back. Videos and Lottie files are added in the editor.
-- After a change, give the person the guide link so they can see it live. A draft has no link yet.
+- After a draft change, direct the person to the open editor or the full web editor; do not say it is live. After a published change, give the guide link.
 
 ## 8. Audience portraits
 
@@ -92,4 +94,5 @@ For an authorized import of source logos from Figma, use the companion [Figma to
 | Signature, cards, badge, letterhead, icons, social images | `get_brand_app_files` |
 | Photography, icons and other own sections | `get_custom_sections` |
 | How often the guide is visited | `get_guide_statistics` |
-| Put a draft live | `publish_guide_draft` |
+| Open the visual editor (if available) | `open_brand_editor` |
+| Put a draft live, only after explicit authorization | `publish_guide_draft` |

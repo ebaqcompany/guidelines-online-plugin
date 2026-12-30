@@ -2,7 +2,7 @@
 
 guidelines.online is where a brand's guidelines live: logos, colors, typography, brand strategy and applications, published as a shareable web page.
 
-This plugin connects your AI tools to your guides, so the work they make follows the brand's own rules instead of guesses. It reads your guides, picks the right logo for a background and checks colors against your palette. It also makes ready-to-use files from a guide: email signatures, social images, icons, business cards, name badges and letterheads. It can create, edit, rename, move and delete your guides, and upload, recolor and delete logos. It can also add your own sections, prepare changes as a draft, make a guide private and show how often it is visited. Changes are published to the live guide page right away unless you ask for a draft.
+This plugin connects your AI tools to your guides, so the work they make follows the brand's own rules instead of guesses. It reads your guides, picks the right logo for a background and checks colors against your palette. It also makes ready-to-use files from a guide: email signatures, social images, icons, business cards, name badges and letterheads. It can create, edit, rename, move and delete your guides, and upload, recolor and delete logos. It can also add your own sections, prepare changes as a draft, make a guide private and show how often it is visited. Outside the interactive editor, changes are published to the live guide page right away unless you ask for a supported draft.
 
 ## What's inside
 
@@ -23,7 +23,15 @@ Every published guide also has its own read-only connection at `https://guidelin
 
 ## What the tools can do
 
-There are 43 tools: 15 only read, 25 change your guides and 3 delete. Changes go live immediately, unless you ask for a draft; preflight makes no changes.
+The standard account connector currently exposes 43 tools: 15 read-only, 25 that change guides or generate files, and 3 delete tools. Outside the interactive editor, changes go live immediately unless the tool supports a draft and you ask for one; preflight makes no changes.
+
+### Interactive editor (limited preview)
+
+The embedded visual editor has been tested in isolated ChatGPT and Claude connections with fictional data, including the corrected visual resource in both hosts; it is not enabled for the standard public connector. Availability depends on the AI host and connector configuration. The host may display the editor differently; compatibility with other clients, including CLI clients, is not implied.
+
+When your connection offers `open_brand_editor`, use it to open your selected guide. The settings panel starts collapsed and the guide picker stays above the canvas. For supported content changes, ask your AI to edit the selected draft; saved changes should appear in the same open editor without reopening or refreshing. Manual changes have explicit Save draft and Discard controls; Publish is deliberate. The full web editor remains available for advanced media uploads, applications, account/access controls and other unsupported settings.
+
+The editor-enabled preview has 48 tool definitions in total: the 43 standard tools plus the model-visible `open_brand_editor` and four app-only sync, save and publish definitions. These four are not assistant-callable workflow steps. When the editor is not offered, use the standard tools with `draft: true` on supported changes and review in [the web editor](https://app.guidelines.online/).
 
 ### Read only (15): these change nothing
 
@@ -51,7 +59,7 @@ There are 43 tools: 15 only read, 25 change your guides and 3 delete. Changes go
 - `upload_audience_portrait`: adds an approved still headshot to one audience card without changing the rest of its profile.
 - `upload_licensed_webfont`: uploads a WOFF2 file to a named typography role and weight, when public web embedding is confirmed. Google Fonts in the picker use `update_typography` instead.
 - `get_brand_app_files`: makes the files of one app and returns download links: signature HTML with social icons, PNG or ZIP images (all networks or one), icons and print-ready PDFs in US and international sizes. Takes a person's details and photo for their own signature, card or badge. The guide itself does not change; a photo is kept at a public address that is hard to guess, because emails load it from there.
-- `update_brand_app`: shows or hides an app on the guide, and changes its style, background color, logo and text color (from the guide's palette), paper size, printed details and the company's details, including the social icons in the email signature.
+- `update_brand_app`: shows or hides an app on the guide, and changes its style, approved logo colorway (locked artwork and asset background), mockup background (a color of the guide), paper size, which details are required, optional or hidden, and the company's details, including the social icons in the email signature.
 - `create_brand_guide`: creates a new guide and publishes it at a new link, or keeps it as a draft.
 - `create_guide_from_website`: creates a guide with the logos, colors and fonts of an existing website, after you reviewed them.
 - `update_guide_website`: sets the brand's own website address, which is printed on business cards and letterheads.
@@ -74,9 +82,9 @@ There are 43 tools: 15 only read, 25 change your guides and 3 delete. Changes go
 
 ### Drafts
 
-Add `draft: true` to an editing tool to save the change to the guide's unpublished draft. The live guide stays as it is until `publish_guide_draft`. The reading tools take `draft: true` too. `create_brand_guide` can start a guide as a draft, or make it private from its first moment.
+Add `draft: true` to a supported editing tool to save the change to the guide's unpublished draft. The live guide stays as it is until `publish_guide_draft`. Supported reading tools take `draft: true` too. `create_brand_guide` can start a guide as a draft, or make it private from its first moment.
 
-### Deletes (3): these remove things from the live guide
+### Deletes (3): these remove things from the guide (logo deletions can also target a draft)
 
 - `delete_logo`: deletes one color version of a logo, or a whole logo with all its versions. To bring it back, upload it again.
 - `delete_logo_colorway`: deletes a color version from every logo in a guide.
