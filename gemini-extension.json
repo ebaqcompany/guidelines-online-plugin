@@ -1,6 +1,6 @@
 {
   "name": "guidelines-online",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Your brand guidelines in Gemini CLI: read logos, colors, typography and brand strategy from guidelines.online and keep work on brand.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
