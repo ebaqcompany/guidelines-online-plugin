@@ -29,11 +29,11 @@ Call `get_brand_guidelines` once at the start of the task. It returns the whole 
 ## 4. Ready-made files
 
 - Call `list_brand_apps` to see what the guide has, `preview_brand_app` to show the person the result, and `get_brand_app_files` for the files. Links work for one hour.
-- For a signature, card or badge, ask for the person's name, job title, email and phone, and send them in `person`. They are not saved in the guide.
+- For a signature, card or badge, use the shared client details saved by the owner, or ask for the intended person's name, job title, email and phone and pass them in `person` when requesting files for somebody else. Per-request details are not saved in the guide.
 - The signature shows an icon for each social profile saved in the guide. If the user wants social icons and there are none, ask for the links and add them with `update_brand_app` (`company.links`). An empty text removes one.
-- The person icon in signatures and badges is only a placeholder. When someone sets up their own, remind them and ask: "This is just a placeholder. Let's use your photo. Where can I take it from?" Suggest their LinkedIn or Facebook profile, a link or a file. Never pick a photo without asking.
+- The person icon in signatures and badges is only a placeholder unless the owner explicitly configured a reusable portrait for the named signature. Never use that portrait for a different person. When someone sets up their own, remind them and ask: "This is just a placeholder. Let's use your photo. Where can I take it from?" Suggest their LinkedIn or Facebook profile, a link or a file. Never pick a photo without asking.
 - Finish the job with the tools you have, such as setting the signature in Gmail, uploading profile pictures, or attaching the print PDF to an email to a printer. Show an email before you send it.
-- The owner can change an app with `update_brand_app`, for example another style or paper size, or show and hide it on the guide. `background` and `graphic` set the colors of the surface and of the logo and text on it. They take the guide's own colors, by name or HEX, or `automatic`, which picks a pair that is easy to read.
+- The owner can change an app with `update_brand_app`, for example another style or paper size, or show and hide it on the guide. Use `list_brand_apps` for approved logo colorway IDs, then `update_brand_app` with `colorway` or `automatic`. The default artwork and asset background are locked together. For an app icon, choose an approved logo variant and an explicit tile paint (`iconGradient` or `iconFill`) when the brand calls for it. `stage` is a palette color name or any valid HEX for the area behind the mockup only. The email signature stays white. `fields` makes a detail required (an example shows until it is filled in), optional (shows only when filled in) or hidden.
 
 ## 5. Check before handing it over
 

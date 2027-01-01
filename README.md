@@ -51,11 +51,11 @@ There are 43 tools: 15 only read, 25 change your guides and 3 delete. Changes go
 - `upload_audience_portrait`: adds an approved still headshot to one audience card without changing the rest of its profile.
 - `upload_licensed_webfont`: uploads a WOFF2 file to a named typography role and weight, when public web embedding is confirmed. Google Fonts in the picker use `update_typography` instead.
 - `get_brand_app_files`: makes the files of one app and returns download links: signature HTML with social icons, PNG or ZIP images (all networks or one), icons and print-ready PDFs in US and international sizes. Takes a person's details and photo for their own signature, card or badge. The guide itself does not change; a photo is kept at a public address that is hard to guess, because emails load it from there.
-- `update_brand_app`: shows or hides an app on the guide, and changes its style, background color, logo and text color (from the guide's palette), paper size, printed details and the company's details, including the social icons in the email signature.
+- `update_brand_app`: shows or hides an app on the guide, and changes its style, approved logo colorway, separate mockup background, custom social banner and profile artwork, app icon tile fill or gradient, shared client name and portrait, paper size, which details are required, optional or hidden, and the company's details, including the social icons in the email signature.
 - `create_brand_guide`: creates a new guide and publishes it at a new link, or keeps it as a draft.
 - `create_guide_from_website`: creates a guide with the logos, colors and fonts of an existing website, after you reviewed them.
 - `update_guide_website`: sets the brand's own website address, which is printed on business cards and letterheads.
-- `update_brand_colors`: replaces a guide's color palette. Colors left out are removed.
+- `update_brand_colors`: replaces the supplied solid and/or secondary gradient palette. Omitted families are preserved; entries left out of a supplied family are removed.
 - `update_typography`: sets a guide's typefaces. Typefaces left out are removed.
 - `update_brand_strategy`: sets purpose, vision, mission, tagline, slogans, values, personality and tone of voice.
 - `rename_brand_guide`: changes a guide's company name. The link stays the same.
