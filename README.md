@@ -56,7 +56,7 @@ There are 43 tools: 15 only read, 25 change your guides and 3 delete. Changes go
 - `create_guide_from_website`: creates a guide with the logos, colors and fonts of an existing website, after you reviewed them.
 - `update_guide_website`: sets the brand's own website address, which is printed on business cards and letterheads.
 - `update_brand_colors`: replaces the supplied solid and/or secondary gradient palette. Omitted families are preserved; entries left out of a supplied family are removed.
-- `update_typography`: sets a guide's typefaces. Typefaces left out are removed.
+- `update_typography`: sets a guide's typefaces. Typefaces left out are removed. Preserve legacy pixel kerning or pass `letterSpacing` with `letterSpacingUnit: "percent"` (for example, `-4` for Figma −4%).
 - `update_brand_strategy`: sets purpose, vision, mission, tagline, slogans, values, personality and tone of voice.
 - `rename_brand_guide`: changes a guide's company name. The link stays the same.
 - `change_guide_link`: moves a guide to a new link. The old link stops working.
